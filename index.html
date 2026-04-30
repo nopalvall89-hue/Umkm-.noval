@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pemesanan - Bakso & Minuman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#00B49A',
+                        accent: '#F59E0B',
+                        light: '#F0F9F8',
+                        neutral: '#64748b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .form-shadow {
+                box-shadow: 0 10px 40px rgba(22, 93, 255, 0.08);
+            }
+            .input-focus {
+                @apply focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all duration-200;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 to-emerald-50 min-h-screen py-8 px-4 md:px-6">
+    <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8 opacity-0 animate-[fadeIn_0.6s_ease-in-out_forwards]">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-accent to-secondary text-white text-2xl mb-4 shadow-md">
+                <i class="fa fa-cutlery"></i>
+            </div>
+            <h1 class="text-[clamp(1.7rem,5vw,2.5rem)] font-bold text-gray-800 mb-2">FORM PEMESANAN</h1>
+            <p class="text-neutral max-w-lg mx-auto">Bakso & Minuman Segar - Bakso Berkah Jaya</p>
+            <p class="text-sm text-neutral mt-1">Owner: Noval Al Fairuz | 📞 08979848933</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 form-shadow opacity-0 animate-[fadeIn_0.8s_ease-in-out_forwards]">
+            <form class="space-y-6" id="pesananForm">
+                <!-- DATA PEMESAN -->
+                <div class="p-5 bg-light/50 rounded-xl border border-secondary/10">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fa fa-user text-primary"></i> Data Pemesan
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+                            <input type="text" placeholder="Masukkan nama anda" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">No. WhatsApp <span class="text-red-500">*</span></label>
+                            <input type="tel" placeholder="08xxxxxxxxx" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 input-focus">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Alamat Pengiriman <span class="text-red-500">*</span></label>
+                            <textarea placeholder="Masukkan alamat lengkap untuk pengiriman" rows="2" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 input-focus"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Jenis Pesanan <span class="text-red-500">*</span></label>
+                            <select class="w-full px-4 py-2.5 rounded-lg border border-gray-300 input-focus">
+                                <option value="">-- Pilih --</option>
+                                <option value="ambil">Ambil Sendiri</option>
+                                <option value="antar">Diantar ke Lokasi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Waktu Pengambilan/Antar</label>
+                            <input type="text" placeholder="Contoh: Hari ini jam 12.00" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 input-focus">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAFTAR MENU BAKSO -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fa fa-shopping-basket text-secondary"></i> Pilih Menu
+                    </h3>
+
+                    <h4 class="text-sm font-medium text-accent mb-3 flex items-center gap-1">
+                        <i class="fa fa-cutlery"></i> Makanan - Bakso
+                    </h4>
+
+                    <!-- Menu 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-lg border border-gray-200 hover:border-secondary/50 hover:bg-light/30 transition-all duration-200 mb-3 menu-item">
+                        <div class="md:col-span-2">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bakso Biasa" class="w-full h-20 object-cover rounded-lg shadow-sm">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-medium text-gray-800">Bakso Biasa</p>
+                            <p class="text-xs text-neutral">Isi 5 butir, mie, tahu, sawi</p>
+                        </div>
+                        <div class="md:col-span-2 text-center">
+                            <p class="font-semibold text-primary">Rp 12.000</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs text-neutral mb-1 block">Jumlah Porsi</label>
+                            <input type="number" min="0" value="0" class="w-full px-3 py-2 rounded border border-gray-300 input-focus jumlah">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="text-xs text-neutral mb-1 block">Sub Total</label>
+                            <input type="text" value="Rp 0" readonly class="w-full px-3 py-2 rounded border border-gray-200 bg-gray-50 font-medium subtotal">
+                        </div>
+                    </div>
+
+                    <!-- Menu 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-lg border border-gray-200 hover:border-secondary/50 hover:bg-light/30 transition-all duration-200 mb-3 menu-item">
+                        <div class="md:col-span-2">
+                            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bakso Urat" class="w-full h-20 object-cover rounded-lg shadow-sm">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-medium text-gray-800">Bakso Urat</p>
+                            <p class="text-xs text-neutral">Tekstur kenyal, daging banyak</p>
+                        </div>
+                        <div class="md:col-span-2 text-center">
+                            <p class="font-semibold text-primary">Rp 15.000</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs text-neutral mb-1 block">Jumlah Porsi</label>
+                            <input type="number" min="0" value="0" class="w-full px-3 py-2 rounded border border-gray-300 input-focus jumlah">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="text-xs text-neutral mb-1 block">Sub Total</label>
+                            <input type="text" value="Rp 0" readonly class="w-full px-3 py-2 rounded border border-gray-200 bg-gray-50 font-medium subtotal">
+                        </div>
+                    </div>
+
+                    <!-- Menu 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-lg border border-gray-200 hover:border-secondary/50 hover:bg-light/30 transition-all duration-200 mb-3 menu-item">
+                        <div class="md:col-span-2">
+                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bakso Beranak" class="w-full h-20 object-cover rounded-lg shadow-sm">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-medium text-gray-800">Bakso Beranak</p>
+                            <p class="text-xs text-neutral">Ada isian didalam, porsi besar</p>
+                        </div>
+                        <div class="md:col-span-2 text-center">
+                            <p class="font-semibold text-primary">Rp 18.000</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs text-neutral mb-1 block">Jumlah Porsi</label>
+                            <input type="number" min="0" value="0" class="w-full px-3 py-2 rounded border border-gray-300 input-focus jumlah">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="text-xs text-neutral mb-1 block">Sub Total</label>
+                            <input type="text" value="Rp 0" readonly class="w-full px-3 py-2 rounded border border-gray-200 bg-gray-50 font-medium subtotal">
+                        </div>
+                    </div>
+
+                    <!-- DAFTAR MINUMAN -->
+                    <h4 class="text-sm font-medium text-accent mt-6 mb-3 flex items-center gap-1">
+                        <i class="fa fa-glass"></i> Minuman Segar
+                    </h4>
+
+                    <!-- Minuman 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-lg border border-gray-200 hover:border-secondary/50 hover:bg-light/30 transition-all duration-200 mb-3 menu-item">
+                        <div class="md:col-span-2">
+                            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Es Teh Manis" class="w-full h-20 object-cover rounded-lg shadow-sm">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-medium text-gray-800">Es Teh Manis</p>
+                            <p class="text-xs text-neutral">Dingin & menyegarkan</p>
+                        </div>
+                        <div class="md:col-span-2 text-center">
+                            <p class="font-semibold text-primary">Rp 3.000</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs text-neutral mb-1 block">Jumlah</label>
+                            <input type="number" min="0" value="0" class="w-full px-3 py-2 rounded border border-gray-300 input-focus jumlah">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="text-xs text-neutral mb-1 block">Sub Total</label>
+                            <input type="text" value="Rp 0" readonly class="w-full px-3 py-2 rounded border border-gray-200 bg-gray-50 font-medium subtotal">
+                        </div>
+                    </div>
+
+                    <!-- Minuman 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-lg border border-gray-200 hover:border-secondary/50 hover:bg-light/30 transition-all duration-200 mb-3 menu-item">
+                        <div class="md:col-span-2">
+                            <img src="https://images.unsplash.com/photo-1613478223719-13c37118d81f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Es Jeruk" class="w-full h-20 object-cover rounded-lg shadow-sm">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-medium text-gray-800">Es Jeruk</p>
+                            <p class="text-xs text-neutral">Jeruk asli tanpa pengawet</p>
+                        </div>
+                        <div class="md:col-span-2 text-center">
+                            <p class="font-semibold text-primary">Rp 5.000</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs text-neutral mb-1 block">Jumlah</label>
+                            <input type="number" min="0" value="0" class="w-full px-3 py-2 rounded border border-gray-300 input-focus jumlah">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="text-xs text-neutral mb-1 block">Sub Total</label>
+                            <input type="text" value="Rp 0" readonly class="w-full px-3 py-2 rounded border border-gray-200 bg-gray-50 font-medium subtotal">
+                        </div>
+                    </div>
+
+                    <!-- Minuman 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-lg border border-gray-200 hover:border-secondary/50 hover:bg-light/30 transition-all duration-200 mb-3 menu-item">
+                        <div class="md:col-span-2">
+                            <img src="https://images.unsplash.com/photo-1578863410308-0919d69a344d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Es Campur" class="w-full h-20 object-cover rounded-lg shadow-sm">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-medium text
+
